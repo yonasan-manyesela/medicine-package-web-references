@@ -54,6 +54,17 @@ for run in ("A__gpt-4o-2024-08-06", "B__gpt-4o-2024-08-06", "A__webref-qwen3-8b"
     a, b = ref.loc[ids, "label"], m.loc[ids, "label"]
     rows.append({"comparison": run, "n": len(ids), **stats(a, b), **boot(a, b, [i.split("|")[1] for i in ids])})
 
+# previous (IEVC 2026) pipeline, labels mapped as in step 09
+OLD = {"suggests suspicious reference": "warning", "supports normal reference": "product_information", "insufficient evidence": "insufficient"}
+bl = pd.read_csv(D / "3_source_context/models/llm_results_cot.csv", dtype=str).fillna("")
+bl["item_id"] = "fresh_oct|" + bl["query_id"] + "|" + bl["rank"].astype(float).astype(int).astype(str)
+bl = bl[bl["label"].isin(OLD) | (bl["label"] == "")]
+bl["label"] = bl["label"].map(OLD).fillna("not_evaluable")
+bl = bl.set_index("item_id")
+ids = [i for i in ref.index if i in bl.index]
+a, b = ref.loc[ids, "label"], bl.loc[ids, "label"]
+rows.append({"comparison": "previous pipeline (IEVC 2026)", "n": len(ids), **stats(a, b), **boot(a, b, [i.split("|")[1] for i in ids])})
+
 # Annotator 1 vs pharmacist (labels derived with the same rule and warning coding as step 09)
 spec = importlib.util.spec_from_file_location("ev", "scripts/3_source_context/09_evaluate_against_human_reference.py")
 ev = importlib.util.module_from_spec(spec); sys.path.insert(0, "scripts/3_source_context"); spec.loader.exec_module(ev)
