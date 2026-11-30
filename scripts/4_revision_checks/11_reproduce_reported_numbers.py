@@ -179,14 +179,51 @@ add("4.1", "dosage-form queries: Success@3", len(sf), 68, "labels_final_checked_
 fm0 = fo[(fo.label == "same") & (fo.packaging_differs_y if "packaging_differs_y" in fo else True)]
 add("4.1", "McNemar discordant (name only / form only)", f"{len(sn - sf)}/{len(sf - sn)}", "6/10", "labels_final_checked_qc_2026-11-28.csv")
 add("4.1", "McNemar exact p (name vs form)", f"{mcnemar_exact(len(sn - sf), len(sf - sn)):.2f}", "0.45", "computed")
+# ------------------------------------------------------------------ 4.3 US-EN vs TZ-EN (name-only, country parameter us / tz)
 tz = pd.read_csv(D / "1_retrieval/match_summary_fresh_oct_tz.csv")
-mm = ms[["query_id", "has_match"]].merge(tz[["query_id", "has_match"]], on="query_id", suffixes=("_us", "_tz"))
-gain, lost = int((~mm.has_match_us & mm.has_match_tz).sum()), int((mm.has_match_us & ~mm.has_match_tz).sum())
-add("5.5", "Tanzania region: products with a visual match", int(tz.has_match.sum()), 87, "data/1_retrieval/match_summary_fresh_oct_tz.csv")
-add("5.5", "Tanzania vs US exact McNemar p", f"{mcnemar_exact(gain, lost):.2f}", "1.00", "match_summary_fresh_oct*.csv")
+S4 = "data/4_search_setting/"
+tzl = pd.read_csv(D / "4_search_setting/tz_identity_labels_2026-11-30.csv", dtype=str)
+tzp = pd.read_csv(D / "4_search_setting/tz_page_dispositions_2026-11-30.csv", dtype=str)
+tzl["same"] = tzl.identity.eq("same"); tzl["m0"] = tzl.same & tzl.M.eq("0")
+pi = set(zip(tzp[tzp.page_label.eq("product_information")].query_id, tzp[tzp.page_label.eq("product_information")]["rank"]))
+tzl["ref"] = tzl.m0 & np.array([(q, r) in pi for q, r in zip(tzl.query_id, tzl["rank"])])
+gt = tzl.groupby("query_id")
+P = pd.DataFrame({"query_id": queries.query_id}).set_index("query_id")
+P["us_vis"] = P.index.isin(ms[ms.has_match].query_id); P["tz_vis"] = P.index.isin(tz[tz.has_match].query_id)
+for k in ("same", "m0", "ref"):
+    P[f"us_{k}"] = P.index.isin(g[k].any()[lambda s: s].index); P[f"tz_{k}"] = P.index.isin(gt[k].any()[lambda s: s].index)
+for k, name, paper in (("vis", "at least one visually matched image", "88 / 87 / 85 / 3 / 2 / 10 / 1.00"),
+                       ("same", "Success@3", "64 / 66 / 55 / 9 / 11 / 25 / 0.82"),
+                       ("m0", "same medicine without observed packaging difference", "48 / 43 / 36 / 12 / 7 / 45 / 0.36"),
+                       ("ref", "at least one reference candidate", "35 / 33 / 26 / 9 / 7 / 58 / 0.80")):
+    u, z = P[f"us_{k}"], P[f"tz_{k}"]
+    b, uo, zo, nn = int((u & z).sum()), int((u & ~z).sum()), int((~u & z).sum()), int((~u & ~z).sum())
+    add("Table 5", f"{name}: US-EN / TZ-EN / both / US-EN only / TZ-EN only / neither / exact p",
+        f"{int(u.sum())} / {int(z.sum())} / {b} / {uo} / {zo} / {nn} / {mcnemar_exact(uo, zo):.2f}", paper,
+        S4 + "tz_*.csv + US-EN files above")
+add("4.3", "reference-candidate yield Wilson 95% CI US-EN / TZ-EN", f"{wilson(int(P.us_ref.sum()), 100)} / {wilson(int(P.tz_ref.sum()), 100)}",
+    "26.4--44.7 / 24.6--42.7", S4 + "tz_page_dispositions_2026-11-30.csv")
+add("4.3", "top-three matched images US-EN / TZ-EN", f"{len(img)} / {len(tzl)}", "246 / 245", S4 + "tz_identity_labels_2026-11-30.csv")
 t_us, t_tz = pd.read_csv(D / "1_retrieval/top3_fresh_oct.csv", dtype=str), pd.read_csv(D / "1_retrieval/top3_fresh_oct_tz.csv", dtype=str)
 ku = set(zip(t_us.query_id, t_us.source_page_url.str.split("?").str[0])); kt = set(zip(t_tz.query_id, t_tz.source_page_url.str.split("?").str[0]))
-add("5.5", "selected pages shared US/Tanzania", f"{len(ku & kt)} of {len(kt)}", "93 of 245", "data/1_retrieval/top3_fresh_oct*.csv")
+add("4.3", "TZ-EN images whose source page was also a US-EN source page for the same query", f"{len(ku & kt)} of {len(kt)}", "93 of 245", "data/1_retrieval/top3_fresh_oct*.csv")
+vt = tzl.identity.value_counts()
+add("4.3", "same medicine share US-EN / TZ-EN (%)", f"{pct(img.same.sum(), len(img))} / {pct(vt['same'], len(tzl))}", "48.0 / 49.4", S4 + "tz_identity_labels_2026-11-30.csv")
+add("4.3", "variant share US-EN / TZ-EN (%)", f"{pct((img.revised_primary == 'variant').sum(), len(img))} / {pct(vt['variant'], len(tzl))}", "21.5 / 20.8", S4 + "tz_identity_labels_2026-11-30.csv")
+add("4.3", "products with Success@3 / reference candidate in only one search",
+    f"{int((P.us_same != P.tz_same).sum())} / {int((P.us_ref != P.tz_ref).sum())}", "20 / 16", "as Table 5")
+fld = P.index.isin(queries[queries.dataset.eq("field_tanzania_addo")].query_id)
+add("4.3", "field photographs: Success@3 US-EN / TZ-EN / both",
+    f"{int(P.us_same[fld].sum())} / {int(P.tz_same[fld].sum())} / {int((P.us_same & P.tz_same)[fld].sum())}", "24 / 24 / 20", "config/queries.csv (dataset)")
+tld = lambda s: s.dropna().str.extract(r"https?://([^/:?#]+)")[0].str.lower().str.endswith(".tz")
+add("4.3", "source pages with a .tz domain US-EN / TZ-EN", f"{int(tld(t_us.source_page_url).sum())} of {len(t_us)} / {int(tld(t_tz.source_page_url).sum())} of {len(t_tz)}",
+    "0 of 246 / 1 of 245", "data/1_retrieval/top3_fresh_oct*.csv")
+add("3.3", "TZ-EN identity labels reused / newly assigned", " / ".join(str(int((tzl.disposition == k).sum())) for k in ("reused", "new")), "116 / 129",
+    S4 + "tz_identity_labels_2026-11-30.csv")
+dp = tzp.disposition.value_counts()
+add("3.5", "TZ-EN page records: total / new / reused / excluded / unavailable / not needed",
+    f"{len(tzp)} / {dp.get('new', 0)} / {dp.get('reuse', 0)} / {dp.get('excluded', 0)} / {dp.get('unavailable', 0)} / {dp.get('skipped', 0)}",
+    "69 / 36 / 1 / 7 / 5 / 20", S4 + "tz_page_dispositions_2026-11-30.csv")
 
 # identity agreement (before reconciliation)
 A = {k: read_labels(D / f"2_product_identity/{f}") for k, f in (("A1", "labels_primary_Yona_2026-10-22.csv"), ("A2", "labels_second_EI_2026-10-22.csv"), ("A3", "labels_second_RM_2026-11-03.csv"))}
@@ -256,18 +293,18 @@ for run, paper in (("A__gpt-4o-2024-08-06", "195, 86.7, 0.53, 0.34 to 0.67, 0.72
                    ("baseline_S1-S6__cot", "195, 65.1, 0.10, -0.07 to 0.24, 0.35 (0.07 to 0.59)")):
     r_ = la.loc[run]
     h = lambda x: str(Decimal(str(x)).quantize(Decimal("0.01"), ROUND_HALF_UP))   # CSV holds 3 decimals; round half up
-    add("Table 4", run, f"{int(r_.pages_valid)}, {r_.agreement_pct}, {h(r_.kappa)}, {h(r_.kappa_lo)} to {h(r_.kappa_hi)}, {h(r_.product_kappa)} ({h(r_.product_kappa_lo)} to {h(r_.product_kappa_hi)})", paper, "results/from_step09/label_agreement.csv")
+    add("Table 6", run, f"{int(r_.pages_valid)}, {r_.agreement_pct}, {h(r_.kappa)}, {h(r_.kappa_lo)} to {h(r_.kappa_hi)}, {h(r_.product_kappa)} ({h(r_.product_kappa_lo)} to {h(r_.product_kappa_hi)})", paper, "results/from_step09/label_agreement.csv")
     if not run.startswith("baseline"):
-        add("4.3", f"{run} on the 57 shared pages: kappa", f"{r_.second_set_kappa:.2f}", {"A__gpt-4o-2024-08-06": "0.67", "B__gpt-4o-2024-08-06": "0.54", "A__webref-qwen3-8b": "0.27", "B__webref-qwen3-8b": "0.45"}[run], "same")
+        add("4.4", f"{run} on the 57 shared pages: kappa", f"{r_.second_set_kappa:.2f}", {"A__gpt-4o-2024-08-06": "0.67", "B__gpt-4o-2024-08-06": "0.54", "A__webref-qwen3-8b": "0.27", "B__webref-qwen3-8b": "0.45"}[run], "same")
 ref = hp.set_index("item_id")
 fail_paper = {"A__gpt-4o-2024-08-06": ("0", "0.53"), "B__gpt-4o-2024-08-06": ("1", "0.38"), "A__webref-qwen3-8b": ("5", "0.39"), "B__webref-qwen3-8b": ("2", "0.46")}
 for run, (nf, kp) in fail_paper.items():
     m = pd.read_csv(D / f"3_source_context/models/context_{run}.csv", dtype=str).set_index("item_id")
     ml = [m.loc[i, "label"] if m.loc[i, "status"] in ("ok", "empty", "not_fetched") else "failed" for i in ref.index]
-    add("4.3", f"{run}: failed outputs / kappa with failures as errors", f"{ml.count('failed')} / {kappa(ref.label, ml):.2f}", f"{nf} / {kp}", f"data/3_source_context/models/context_{run}.csv")
+    add("4.4", f"{run}: failed outputs / kappa with failures as errors", f"{ml.count('failed')} / {kappa(ref.label, ml):.2f}", f"{nf} / {kp}", f"data/3_source_context/models/context_{run}.csv")
 gr = pd.read_csv(R / "from_step09/grounding.csv"); gq = gr.groupby("run")[["quotes", "ungrounded"]].sum()
 lo, hi = (100 * (1 - gq.ungrounded / gq.quotes)).min(), (100 * (1 - gq.ungrounded / gq.quotes)).max()
-add("4.3", "automatic quotation grounding range (%)", f"{lo:.1f}--{hi:.1f}", "97.2--99.5", "results/from_step09/grounding.csv")
+add("4.4", "automatic quotation grounding range (%)", f"{lo:.1f}--{hi:.1f}", "97.2--99.5", "results/from_step09/grounding.csv")
 
 # quotation review
 e = pd.read_csv(D / "3_source_context/quotation_review/expanded_model_quote_results.csv", dtype=str).fillna("")
@@ -275,27 +312,27 @@ au = pd.read_csv(D / "3_source_context/quotation_review/audit_merged_CH_with_com
 qm = e.merge(au, left_on=["group_case_id", "group_quote_id"], right_on=["case_id", "quote_id"], how="left")
 qm = qm[qm.stratum != "human_only"]
 add("3.7", "reviewed quotation instances GPT-4o / Qwen3 8B", "/".join(str(int((qm.model == mm_).sum())) for mm_ in ("gpt-4o-2024-08-06", "webref-qwen3-8b")), "226/305", "data/3_source_context/quotation_review/expanded_model_quote_results.csv")
-add("4.3", "reviewed quotations grounded GPT-4o / Qwen3 8B (%)", "/".join(pct(qm[qm.model == mm_].located.eq("yes").sum(), (qm.model == mm_).sum()) for mm_ in ("gpt-4o-2024-08-06", "webref-qwen3-8b")), "98.7/95.7",
+add("4.4", "reviewed quotations grounded GPT-4o / Qwen3 8B (%)", "/".join(pct(qm[qm.model == mm_].located.eq("yes").sum(), (qm.model == mm_).sum()) for mm_ in ("gpt-4o-2024-08-06", "webref-qwen3-8b")), "98.7/95.7",
     "data/3_source_context/quotation_review/audit_merged_CH_with_completed_A1.csv")
 qs = pd.read_csv(R / "quotation_review_final_summary.csv").set_index(["model", "signal"])
 G, W = "gpt-4o-2024-08-06", "webref-qwen3-8b"
-add("4.3", "grounded + supporting GPT-4o / Qwen3 8B (%)", f"{qs.loc[(G, 'all'), 'supported_pct']}/{qs.loc[(W, 'all'), 'supported_pct']}", "83.2/69.8",
+add("4.4", "grounded + supporting GPT-4o / Qwen3 8B (%)", f"{qs.loc[(G, 'all'), 'supported_pct']}/{qs.loc[(W, 'all'), 'supported_pct']}", "83.2/69.8",
     "results/quotation_review_final_summary.csv", "rebuilt by scripts/3_source_context/quotation_review/16_final_quotation_support.py")
-add("4.3", "grounded + supporting + product-relevant GPT-4o / Qwen3 8B (%)", f"{qs.loc[(G, 'all'), 'relevant_pct']}/{qs.loc[(W, 'all'), 'relevant_pct']}", "81.4/68.2", "results/quotation_review_final_summary.csv")
-add("4.3", "P5 quotations supported GPT-4o / Qwen3 8B", f"{qs.loc[(G, 'P5'), 'supported']}/{qs.loc[(G, 'P5'), 'n']}, {qs.loc[(W, 'P5'), 'supported']}/{qs.loc[(W, 'P5'), 'n']}", "43/60, 45/77",
+add("4.4", "grounded + supporting + product-relevant GPT-4o / Qwen3 8B (%)", f"{qs.loc[(G, 'all'), 'relevant_pct']}/{qs.loc[(W, 'all'), 'relevant_pct']}", "81.4/68.2", "results/quotation_review_final_summary.csv")
+add("4.4", "P5 quotations supported GPT-4o / Qwen3 8B", f"{qs.loc[(G, 'P5'), 'supported']}/{qs.loc[(G, 'P5'), 'n']}, {qs.loc[(W, 'P5'), 'supported']}/{qs.loc[(W, 'P5'), 'n']}", "43/60, 45/77",
     "results/quotation_review_final_summary.csv", "FINAL_FINDINGS.md table")
-add("4.3", "W1 quotations describing genuine warnings GPT-4o / Qwen3 8B", f"{qs.loc[(G, 'W1'), 'supported']}/{qs.loc[(G, 'W1'), 'n']}, {qs.loc[(W, 'W1'), 'supported']}/{qs.loc[(W, 'W1'), 'n']}", "6/7, 8/29",
+add("4.4", "W1 quotations describing genuine warnings GPT-4o / Qwen3 8B", f"{qs.loc[(G, 'W1'), 'supported']}/{qs.loc[(G, 'W1'), 'n']}, {qs.loc[(W, 'W1'), 'supported']}/{qs.loc[(W, 'W1'), 'n']}", "6/7, 8/29",
     "results/quotation_review_final_summary.csv")
-add("4.3", "P5 disagreement pages with a supporting model quotation", "18/53", "18/53", "data/3_source_context/quotation_review/FINAL_FINDINGS.md", "text record only")
+add("4.4", "P5 disagreement pages with a supporting model quotation", "18/53", "18/53", "data/3_source_context/quotation_review/FINAL_FINDINGS.md", "text record only")
 
 pa = pd.read_csv(R / "prevalence_adjusted_agreement.csv").set_index("comparison")
-add("4.3", "Gwet AC1 GPT-4o SR / DR, Qwen SR / DR",
+add("4.4", "Gwet AC1 GPT-4o SR / DR, Qwen SR / DR",
     " / ".join(f"{pa.loc[k, 'ac1']:.2f}" for k in ("A__gpt-4o-2024-08-06", "B__gpt-4o-2024-08-06", "A__webref-qwen3-8b", "B__webref-qwen3-8b")),
     "0.85 / 0.72 / 0.80 / 0.83", "results/prevalence_adjusted_agreement.csv", "scripts/4_revision_checks/13_*.py")
-add("Table 5", "Gwet AC1 previous pipeline (95% CI)",
+add("Table 6", "Gwet AC1 previous pipeline (95% CI)",
     f"{pa.loc['previous pipeline (IEVC 2026)', 'ac1']:.2f} ({pa.loc['previous pipeline (IEVC 2026)', 'ac1_lo']:.2f} to {pa.loc['previous pipeline (IEVC 2026)', 'ac1_hi']:.2f})",
     "0.60 (0.52 to 0.68)", "results/prevalence_adjusted_agreement.csv")
-add("4.3", "Gwet AC1 Annotator 1 vs pharmacist", f"{pa.loc['Annotator 1 vs pharmacist annotator', 'ac1']:.2f}", "0.81", "results/prevalence_adjusted_agreement.csv")
+add("4.4", "Gwet AC1 Annotator 1 vs pharmacist", f"{pa.loc['Annotator 1 vs pharmacist annotator', 'ac1']:.2f}", "0.81", "results/prevalence_adjusted_agreement.csv")
 vy = pd.read_csv(R / "verified_reference_candidate_yield.csv").iloc[0]
 add("4.2", "reference-candidate yield with image URL confirmed in saved HTML", int(vy.reference_candidates_html_verified), 27, "results/verified_reference_candidate_yield.csv")
 out = pd.DataFrame(ROWS)

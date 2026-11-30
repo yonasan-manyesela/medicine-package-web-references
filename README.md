@@ -23,18 +23,19 @@ Run every script from the repository root. The number gives the run order.
 | `scripts/3_source_context/pharmacist_W1_verification_page.html` | Page used by the pharmacist annotator to re-assess their warning highlights against W1 | 3.5 |
 | `scripts/3_source_context/08_label_pages_with_language_models.py` | Runs the signal–rule (`--pipeline A`) and direct-rule (`--pipeline B`) pipelines with GPT-4o or Qwen3 8B | 3.6 |
 | `scripts/3_source_context/09_evaluate_against_human_reference.py` | Agreement (κ, product-level bootstrap), identity × context tables, quotation checks | 3.7, 4 |
-| `scripts/3_source_context/10_plot_result_figures.py` | Figure of model agreement (Fig. 10) from the outputs of step 09 | 4.3 |
-| `scripts/3_source_context/quotation_review/13–15_*.py` | Builds the quotation review page, groups repeated quotations, and reconciles the two review passes | 3.7, 4.3 |
-| `scripts/3_source_context/quotation_review/16_final_quotation_support.py` | Final quotation-review table from the CH and A1 exports (grounding, support, relevance per model and signal) | 4.3 |
-| `scripts/3_source_context/quotation_review/17_plot_quotation_evidence.py` | Figure of grounding, support and relevance (Fig. 11) | 4.3 |
+| `scripts/3_source_context/10_plot_result_figures.py` | Figure of model agreement (Fig. 10) from the outputs of step 09 | 4.4 |
+| `scripts/3_source_context/quotation_review/13–15_*.py` | Builds the quotation review page, groups repeated quotations, and reconciles the two review passes | 3.7, 4.4 |
+| `scripts/3_source_context/quotation_review/16_final_quotation_support.py` | Final quotation-review table from the CH and A1 exports (grounding, support, relevance per model and signal) | 4.4 |
+| `scripts/3_source_context/quotation_review/17_plot_quotation_evidence.py` | Figure of grounding, support and relevance (Fig. 11) | 4.4 |
 | `scripts/3_source_context/context_label_rule.py` | The fixed rule that maps the nine signals to a page label; used for humans and models alike | 3.4 |
-| `scripts/3_source_context/previous_pipeline_ievc2026.py` | The pipeline of our IEVC 2026 paper (comparison row in Table 4) | 4.3, App. A |
+| `scripts/3_source_context/previous_pipeline_ievc2026.py` | The pipeline of our IEVC 2026 paper (comparison row in Table 6) | 4.4, App. A |
 | `scripts/4_revision_checks/00_export_retrieval_records.py` | Exports the retrieval records (candidates, match counts, top three) into `data/1_retrieval/` | — |
 | `scripts/4_revision_checks/01_check_query_photo_duplicates.py` | Compares every downloaded candidate with its query photograph (hash, thumbnail correlation, matches) | 3.2, 4.1 |
 | `scripts/4_revision_checks/02_match_count_roc_and_cutoffs.py` | ROC AUC of the match count and the threshold table (Table 4 in the revision); also draws a supplementary figure | 4.1 |
-| `scripts/4_revision_checks/03_compare_query_runs.py` | Paired comparison of two searches (name vs name + form; US vs Tanzania region), exact McNemar | 4.1, 5.5 |
+| `scripts/4_revision_checks/03_compare_query_runs.py` | Paired comparison of two searches (name vs name + form; US-EN vs TZ-EN visual matches), exact McNemar | 4.1, 4.3 |
 | `scripts/4_revision_checks/04_relabel_Q092_2026-11-28.py` | Consistency correction of one identity label (dated copies; originals kept) | 3.3 |
 | `scripts/4_revision_checks/05_plot_figure7_identity_by_rank.py`, `06_plot_figure8_identity_and_source_context.py` | Figures 7 and 8 from the final labels | 4.1, 4.2 |
+| `scripts/5_search_setting/18–21_tz_*.py` | US-EN / TZ-EN sensitivity analysis: identity annotation package, validation and evaluation (18); final TZ-EN labels and page queue (19); focused page review and reference-candidate yield (20); corrections of the page export (21). Run in the original working folder; they need the archived TZ-EN images and pages | 3.3, 3.5, 4.3 |
 | `scripts/4_revision_checks/11_reproduce_reported_numbers.py` | Recomputes every reported number from this repository | all |
 | `scripts/4_revision_checks/12_write_results_evidence.py` | Writes `RESULTS_EVIDENCE.md` | — |
 
@@ -85,13 +86,18 @@ Annotator codes: `Yona` and `FirstAuthor` = Annotator 1 (first author); `EI` = A
 | `data/3_source_context/annotations/PH01_W1_verified_2026-11-26.csv` | Pharmacist's re-assessment of 44 warning highlights against W1 | 3.5 |
 | `data/3_source_context/annotations/warning_coding.csv`, `second_set_manifest.csv`, `prescreen.csv` | Warning coding; the 57-page sample; pages excluded before annotation | 3.5 |
 | `data/3_source_context/attribute_consistency/panel_c_reconciled_2026-11-28.csv` | Page attributes vs query package for 100 image–page cases | 3.4, 4.2 |
-| `data/3_source_context/models/context_<A\|B>__<model>.csv` | Page-level output of each model run with quotations, grounding and status | 3.6, 4.3 |
-| `data/3_source_context/models/context_products_<A\|B>__<model>.csv`, `llm_results_cot.csv` | Product labels of each run; page labels of the previous pipeline | 4.3, App. A |
-| `data/3_source_context/quotation_review/semantic_evidence_CH.csv`, `semantic_evidence_A1.csv` | The two reviewer exports (508 grouped quotations; A1 completed 101) | 3.7, 4.3 |
+| `data/3_source_context/models/context_<A\|B>__<model>.csv` | Page-level output of each model run with quotations, grounding and status | 3.6, 4.4 |
+| `data/3_source_context/models/context_products_<A\|B>__<model>.csv`, `llm_results_cot.csv` | Product labels of each run; page labels of the previous pipeline | 4.4, App. A |
+| `data/3_source_context/quotation_review/semantic_evidence_CH.csv`, `semantic_evidence_A1.csv` | The two reviewer exports (508 grouped quotations; A1 completed 101) | 3.7, 4.4 |
 | `data/3_source_context/quotation_review/semantic_group_map.csv` | Grouped quotation → original model-specific instance (572 records; 531 model instances) | 3.7 |
-| `data/3_source_context/quotation_review/` (other files) | Earlier reconciliation outputs and the written summary `FINAL_FINDINGS.md` | 4.3 |
-| `results/from_step09/` | Outputs of step 09 (agreement tables, human page labels, identity × context) | 4.2, 4.3 |
+| `data/3_source_context/quotation_review/` (other files) | Earlier reconciliation outputs and the written summary `FINAL_FINDINGS.md` | 4.4 |
+| `data/4_search_setting/tz_identity_labels_2026-11-30.csv` | Identity labels of the 245 TZ-EN top-three images: 116 reused from pixel-identical images of the same query (`us_matches` gives the earlier item), 129 new by Annotator 1 | 3.3, 4.3 |
+| `data/4_search_setting/tz_identity_corrections_2026-11-30.csv` | The two quality-control corrections of the new labels (Q072 ranks 1 and 2) | — |
+| `data/4_search_setting/tz_page_dispositions_2026-11-30.csv` | The 69 TZ-EN image–page records of same-medicine images without a packaging difference: new (36), reused (1), excluded (7), unavailable (5), not needed (20); page labels and archive hashes | 3.5, 4.3 |
+| `results/from_step09/` | Outputs of step 09 (agreement tables, human page labels, identity × context) | 4.2, 4.4 |
 | `results/reported_numbers.csv`, `results/figures/` | Recomputed numbers with sources; figure files | all |
+
+**US-EN and TZ-EN** are the name-only searches with the English interface language and the country parameter `gl=us` (run `fresh_oct`, images 13–14 Oct 2026, pages saved 14 Oct) or `gl=tz` (run `fresh_oct_tz`, images 20–21 Oct, pages saved 21 Oct). They are search parameters, not user locations. TZ-EN source pages were annotated only as needed for the reference-candidate yield, so the full TZ-EN page-label distribution is not available.
 
 `gpt-4o-2024-08-06` is GPT-4o; `webref-qwen3-8b` is Qwen3 8B run locally in Ollama.
 

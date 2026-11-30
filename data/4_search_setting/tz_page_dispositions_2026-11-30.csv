@@ -1,0 +1,70 @@
+item_id,query_id,rank,disposition,page_label,prescreen,us_reference_id,archive_sha256,prior_archive_sha256,reviewer,reviewed_at,decision_note
+fresh_oct_tz|Q001|2,Q001,2,excluded,,exclude,,389e291427155ea8e262d984995c6c868c9b4d08c84105addd25a71b592d2844,,FirstAuthor,2026-11-30T05:42:44.448Z,No page text to annotate
+fresh_oct_tz|Q004|1,Q004,1,new,product_information,ok,,657dc64999fa357b4f539acc070890ae2042c4099e57e4c173300fff23974374,,FirstAuthor,2026-11-30T05:26:31.315Z,
+fresh_oct_tz|Q012|1,Q012,1,new,insufficient,ok,,ae79969c32d7090b8616a79ee98514987dabd2036536a813f1f4eea4b812c2c6,,FirstAuthor,2026-11-30T05:28:09.909Z,
+fresh_oct_tz|Q016|1,Q016,1,unavailable,not_evaluable,,,,,,,
+fresh_oct_tz|Q017|3,Q017,3,new,warning,ok,,452226d0e58b001827db74170a6b7812ba28171c78bc5e4cd89ab34d17690866,,FirstAuthor,2026-11-30T05:28:17.656Z,
+fresh_oct_tz|Q018|1,Q018,1,new,product_information,ok,,a24d721cb7e14e0aefaeb617e4cdd7cfb2c7bf8d8162d5ab1a5e847a4604f55d,,FirstAuthor,2026-11-30T05:45:11.447Z,Same product-specific content and signal scope
+fresh_oct_tz|Q019|1,Q019,1,unavailable,not_evaluable,,,,,,,
+fresh_oct_tz|Q020|1,Q020,1,new,product_information,ok,,5652542d2efe28016b1734c1b4724d78278075c53998fdc52c7699d54906b609,,FirstAuthor,2026-11-30T05:28:56.319Z,
+fresh_oct_tz|Q021|2,Q021,2,new,product_information,ok,,bca199b3274db20bb6949d84b8249c06ead176f37fdfb3668437562e198aa879,,FirstAuthor,2026-11-30T05:29:01.793Z,
+fresh_oct_tz|Q022|1,Q022,1,new,product_information,ok,,1df995ea17a702d83614af9631534fe39cecc0e59829737674ffcce3a47ab909,,FirstAuthor,2026-11-30T05:29:06.752Z,
+fresh_oct_tz|Q022|2,Q022,2,excluded,,exclude,,a1667da8e54b449c9c4935cb4cc57fac76b3f57a336050360752f77bc35f70ea,,FirstAuthor,2026-11-30T05:17:32.371Z,fewer than 11 words of text
+fresh_oct_tz|Q028|1,Q028,1,new,product_information,ok,,594553f537f8ddb3964b36bbc462e9c37a577ddbc929a4022ed5311b383b10dd,,FirstAuthor,2026-11-30T05:29:09.616Z,
+fresh_oct_tz|Q028|3,Q028,3,skipped,,,,03e52c63b90c51a1ef5541f0de08562b0bb46ae821c2d77d4d144505b897f975,,,,Product already has a qualifying page at final evaluation.
+fresh_oct_tz|Q029|2,Q029,2,new,product_information,ok,,3a90c575ac29bbb60417bf84ba5375172a473fe00ed9715ea3c5b04446e6e7f8,,FirstAuthor,2026-11-30T05:31:15.096Z,
+fresh_oct_tz|Q029|1,Q029,1,skipped,,,,be560b1be82a2ce37777c2678a06cf15ea81430eafd92b9368b2fee0436349e1,,,,Product already has a qualifying page at final evaluation.
+fresh_oct_tz|Q030|1,Q030,1,new,product_information,ok,,d1053f02bd37fdf6d00bb5b11d908abfa5cac13e915395cbcc6666b628ed7000,,FirstAuthor,2026-11-30T05:32:16.946Z,
+fresh_oct_tz|Q030|2,Q030,2,skipped,,,,469ef523f02af054dd03174264a054721424840c8c5e712ea59d4df5a7e447de,,,,Product already has a qualifying page at final evaluation.
+fresh_oct_tz|Q032|1,Q032,1,new,product_information,ok,,1d953c7c2f32a4f09dc26d68b96fc640ebaec906926450e71eb7a7ee4b9c9891,,FirstAuthor,2026-11-30T05:33:20.711Z,
+fresh_oct_tz|Q033|2,Q033,2,new,product_information,ok,,0ca58c81b6cbfac5ac0ba73211149592acfd027bfadc173104621d479308f219,,FirstAuthor,2026-11-30T05:35:40.315Z,
+fresh_oct_tz|Q034|1,Q034,1,new,product_information,ok,,090acdd91f66313f2579cc91b02465dee2992dde3384dd4ad675c5a3c1cd1686,,FirstAuthor,2026-11-30T05:36:55.223Z,
+fresh_oct_tz|Q034|2,Q034,2,skipped,,,,9145182b37ce90e339682f95724fb028a4f05995ac726fdee70d073752aca6c1,,,,Product already has a qualifying page at final evaluation.
+fresh_oct_tz|Q035|1,Q035,1,excluded,,exclude,,5eb186030c02663ac4fb1a698ecc985da02e1bb384078d61ad6e5814f6240a95,,FirstAuthor,2026-11-30T05:45:38.116Z,No product infromation to annoatate
+fresh_oct_tz|Q039|2,Q039,2,excluded,,exclude,,733f9858e7862c54544590cfae5365020f4a7f7d12189fe4e3e883d8d52602be,,FirstAuthor,2026-11-30T05:45:49.284Z,fewer than 11 words of text
+fresh_oct_tz|Q043|1,Q043,1,new,product_information,ok,,b1835b5e1ff2598ad0f0bafe6bb275221b63a04ea2afabd78704e74324660ca6,,FirstAuthor,2026-11-30T05:47:21.801Z,
+fresh_oct_tz|Q044|1,Q044,1,new,product_information,ok,,7f17f5052488570fb15b54f63a7296db79b76aadb835ed786bf61b45e7e467f7,,FirstAuthor,2026-11-30T05:48:02.795Z,
+fresh_oct_tz|Q044|2,Q044,2,new,product_information,ok,,f926d81bbad5c39c62a338072cf04f04bd155b0b6314ee6263c8de5ff9b29e0f,,FirstAuthor,2026-11-30T06:32:46.834Z,
+fresh_oct_tz|Q049|2,Q049,2,new,product_information,ok,,5a3d6aba4f92d22cdeec79b734f15da49abec8e45cbc3d77f7bb0561b117398c,,FirstAuthor,2026-11-30T05:49:08.277Z,
+fresh_oct_tz|Q052|1,Q052,1,new,product_information,text,,92ce71b5eeae0e4bc3cdec2d7239a0b0b25773942543a1868d1a4820e33fda27,,FirstAuthor,2026-11-30T06:31:33.506Z,
+fresh_oct_tz|Q053|1,Q053,1,reuse,product_information,ok,fresh_oct|Q053|1,872770dcaf0ac15b9e70be07f1ec9c3e16d3b17141985173b50bf716b0feb6eb,2515c6852ca129e38b6522cf1a50d86d9ac7d681bb81baadc7e9dc37c34d49a1,FirstAuthor,2026-11-30T05:56:24.899Z,Same product-specific content and signal scope
+fresh_oct_tz|Q053|2,Q053,2,new,product_information,ok,,061f43072a7f52b3ab30f5e2a72fad782fec9d76ee4d5796e42b0d94ae89cca3,,FirstAuthor,2026-11-30T06:28:37.408Z,
+fresh_oct_tz|Q053|3,Q053,3,skipped,,,,4de5b5a197e0d023ad3f29efcf1e8e4375d0f3439d9ec3342f158f815659dd22,,,,Product already has a qualifying page at final evaluation.
+fresh_oct_tz|Q060|2,Q060,2,new,product_information,ok,,2d23ac46048d3c5fde8a615719d5579265b9664b38681003ebe9ee86a7a05e6b,,FirstAuthor,2026-11-30T06:25:45.946Z,
+fresh_oct_tz|Q060|3,Q060,3,skipped,,,,975488641fcc97f39b0ca228be1a22c5c63c182b90db7538251185bcf92a45bb,,,,Product already has a qualifying page at final evaluation.
+fresh_oct_tz|Q060|1,Q060,1,skipped,,,,7641573d305ebcd8899dc6958ee6be0a4e3b1abfb2bd317bc6079b21e085bfa7,,,,Product already has a qualifying page at final evaluation.
+fresh_oct_tz|Q066|1,Q066,1,new,product_information,ok,,b0724662ba2071e189c38e4ce2a47da744d4af0f9a769894ba08b5f3f7721bd1,,FirstAuthor,2026-11-30T06:27:21.502Z,
+fresh_oct_tz|Q067|1,Q067,1,new,product_information,ok,,16e669031523e6ee1731a2f04f43a5c59cdfbe29178ead1866b8616473bba68f,,FirstAuthor,2026-11-30T06:00:28.661Z,
+fresh_oct_tz|Q067|2,Q067,2,skipped,,,,7083d5a3041ba6f91ec1eaebc159eaad219ceaa0a15be7a92cbf54161f6d65ab,,,,Product already has a qualifying page at final evaluation.
+fresh_oct_tz|Q068|1,Q068,1,new,product_information,ok,,ca21f6817ce59a803d0bfd9a2943bf8ffa824f5831f655d5f39f5add2641d91e,,FirstAuthor,2026-11-30T06:01:38.799Z,
+fresh_oct_tz|Q074|1,Q074,1,new,product_information,ok,,ccbc758650ababbb9525df5d622e7aa96a2a32cee8a9e1d5107109648f32495a,,FirstAuthor,2026-11-30T06:02:36.495Z,
+fresh_oct_tz|Q076|1,Q076,1,new,product_information,ok,,478c819f7a38a25c3407595008c1a908fc816bd3aa6ea1d83bdf42502af483e0,,FirstAuthor,2026-11-30T06:04:58.844Z,
+fresh_oct_tz|Q078|1,Q078,1,new,product_information,ok,,4fc6859eefc5b85b3df06fe90364199631311a654c521460e983ac7a918e2586,,FirstAuthor,2026-11-30T06:06:03.748Z,
+fresh_oct_tz|Q078|2,Q078,2,skipped,,,,20f09e8811a53e9c01ec35fd08163a46edf1cdc7168cee083769f9afd2bc3e35,,,,Product already has a qualifying page at final evaluation.
+fresh_oct_tz|Q078|3,Q078,3,skipped,,,,13559e105330621455eba30d1572bfc61acfcd9982718c190c2f4f0ea496b933,,,,Product already has a qualifying page at final evaluation.
+fresh_oct_tz|Q079|2,Q079,2,new,product_information,ok,,c4051ec6848d64aae933ddc9eac02f0ef90dd3b8be713c90bb4983d88ce39426,,FirstAuthor,2026-11-30T06:06:30.522Z,
+fresh_oct_tz|Q080|3,Q080,3,excluded,,exclude,,76ffa59e18e08079344961b55461e9dd36f0f03e0904dba43b460a514f738142,,FirstAuthor,2026-11-30T06:06:37.595Z,fewer than 11 words of text
+fresh_oct_tz|Q080|1,Q080,1,unavailable,not_evaluable,,,,,,,
+fresh_oct_tz|Q083|1,Q083,1,new,product_information,ok,,c3fa8ef929051936c45d40b7ba9e53e2801c997758b87ebeb6b4a18de31af0d0,,FirstAuthor,2026-11-30T06:07:56.185Z,
+fresh_oct_tz|Q083|2,Q083,2,skipped,,,,090a8a5d07cf607ad85573adebf0392b0efb697df2d1e67c6cbae1e4b21d8950,,,,Product already has a qualifying page at final evaluation.
+fresh_oct_tz|Q085|1,Q085,1,new,product_information,ok,,84c30542d0ff828faa89c870ae6df38cbb61ea09df0ef1ab5d828a2d5f4f9163,,FirstAuthor,2026-11-30T06:10:10.748Z,
+fresh_oct_tz|Q085|2,Q085,2,skipped,,,,38106a2c3d5cac78169850f6e82d297e8e9d717adfa09721e16c38b4d19b1a5e,,,,Product already has a qualifying page at final evaluation.
+fresh_oct_tz|Q087|2,Q087,2,skipped,,,,0a2dd55a979f29b6425ce81e69a6d403851454af8d2941b8b9b21d2ed3536aa7,,,,Product already has a qualifying page at final evaluation.
+fresh_oct_tz|Q087|3,Q087,3,new,product_information,ok,,059df18434ffe8b6459ca35dbbd1efbe1589489e9721c1762a014ca9f3d5e2a3,,FirstAuthor,2026-11-30T06:12:58.769Z,
+fresh_oct_tz|Q088|1,Q088,1,new,product_information,ok,,79d4548e8f4dcf55be8823da470dcefdc7ccbeeb6cdbd7443d692526c3a59ee8,,FirstAuthor,2026-11-30T06:14:32.030Z,
+fresh_oct_tz|Q088|2,Q088,2,skipped,,,,0f9112cb3ed887006f6fd98f9382d1651708b846f89eaa2501103e2c4d2e9f50,,,,Product already has a qualifying page at final evaluation.
+fresh_oct_tz|Q088|3,Q088,3,skipped,,,,848c1a2c59bf44d7dd6689f29b6953161dd329906197047bb943d117111b8b76,,,,Product already has a qualifying page at final evaluation.
+fresh_oct_tz|Q091|1,Q091,1,excluded,,exclude,,dee5135b7593e23b68872e1b4bc3b9b5d28759bf9798daee7ea930a717c94783,,FirstAuthor,2026-11-30T06:14:36.792Z,fewer than 11 words of text
+fresh_oct_tz|Q092|1,Q092,1,new,product_information,ok,,d01b17c2f04714a4552eef95d40827f47ed53990538bbc7f49b3f9f060f2d5e6,,FirstAuthor,2026-11-30T06:16:13.930Z,
+fresh_oct_tz|Q092|2,Q092,2,skipped,,,,1a9a27e695cae85b5b05c56a6b9898415a5fd9606e03822f5e7983bf3494bdd5,,,,Product already has a qualifying page at final evaluation.
+fresh_oct_tz|Q095|1,Q095,1,new,product_information,ok,,26b1e79173405d09ceb034a743c764046aa90c3b0ef9f68a082ab23fdd8e3378,,FirstAuthor,2026-11-30T06:17:45.347Z,
+fresh_oct_tz|Q095|2,Q095,2,skipped,,,,0e894cc85323b3df40c478c08ab35ae782b30c09cdb7076a13c7f0c7fc6d23da,,,,Product already has a qualifying page at final evaluation.
+fresh_oct_tz|Q096|1,Q096,1,new,product_information,ok,,a3249d32f962673263368cd42fe29fd6af12a565df85ef98c0a96fd4bf911510,,FirstAuthor,2026-11-30T06:19:00.811Z,
+fresh_oct_tz|Q096|2,Q096,2,skipped,,,,90b8d308b9757ad5ecc3e2716ffb3bd35b2c89678e1c8151d0d161f67132a142,,,,Product already has a qualifying page at final evaluation.
+fresh_oct_tz|Q096|3,Q096,3,skipped,,,,46077018a02098f40d08cadd9f52f425634db903e82f23fbd0402f0ee9ef8178,,,,Product already has a qualifying page at final evaluation.
+fresh_oct_tz|Q097|1,Q097,1,excluded,,exclude,,88fbf1f6e16e3145f1f11d94d1af70bac598e2b2bd729b4ada6e1ebb2da559b7,,FirstAuthor,2026-11-30T06:19:05.884Z,fewer than 11 words of text
+fresh_oct_tz|Q098|3,Q098,3,new,product_information,text,,6819dedd0a864906d3b2357f33cf1d3edd358580e997d70488329703120c6ab0,,FirstAuthor,2026-11-30T06:21:25.041Z,
+fresh_oct_tz|Q098|1,Q098,1,unavailable,not_evaluable,,,,,,,
+fresh_oct_tz|Q098|2,Q098,2,unavailable,not_evaluable,,,,,,,
+fresh_oct_tz|Q100|2,Q100,2,new,product_information,ok,,fac674bfe6a4d328972d7aaa4206c27c93e5acb2c173e2eb88d750fe6690d7ed,,FirstAuthor,2026-11-30T06:23:54.888Z,
+fresh_oct_tz|Q100|1,Q100,1,skipped,,,,5bdf6a043f1067a931ab1a571ecd4a19fe6a1e386d3c59aab0efad3ef5017bd6,,,,Product already has a qualifying page at final evaluation.
