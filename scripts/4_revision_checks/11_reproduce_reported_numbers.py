@@ -110,7 +110,7 @@ for r_, paper in ((1, "54/88"), (2, "41/83"), (3, "23/75")):
 it = items.merge(lab[["item_id", "label"]], on="item_id", how="left")
 bt = it[(it.run == "fresh_oct") & (it.kind != "selected")]
 add("3.3", "name-only images below threshold", len(bt), 102, "data/2_product_identity/labeling_items.csv")
-for k, paper in (("different", 73), ("variant", 24), ("same", 2)):
+for k, paper in (("different", 73), ("variant", 24), ("same", 2), ("unclear", 3)):
     add("4.1", f"below threshold: {k}", int((bt.label == k).sum()), paper, "data/2_product_identity/labels_final_checked_qc_2026-11-28.csv")
 sel = it[it.kind == "selected"]
 a, b = set(sel[sel.run == "fresh_oct"].item_id), set(sel[sel.run == "fresh_oct_form"].item_id)

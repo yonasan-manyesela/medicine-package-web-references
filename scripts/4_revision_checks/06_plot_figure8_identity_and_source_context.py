@@ -1,4 +1,4 @@
-"""Balanced-spacing publication figure. No legend or panel divider. Consistent text size.
+"""Figure 8: product identity and source context. Panel (c) has a colour legend. Consistent text size.
 Reproduces 21-Nov-2026 verified results from included data/ inputs.
 """
 from pathlib import Path
@@ -8,17 +8,17 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 
-OUT = Path(__file__).resolve().parent
-DATA = OUT / 'data'
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / 'results' / 'figures'
 
 
-def load(filename):
-    with (DATA / filename).open('r', encoding='utf-8-sig', newline='') as f:
-        return list(csv.DictReader(f))
+def load(path):
+    with (ROOT / path).open('r', encoding='utf-8-sig', newline='') as f:
+        return list(csv.DictReader(l for l in f if not l.startswith('#')))
 
-images = load('retrieval_qc_2026-11-28_246_images.csv')
-source = load('identity_context_images.csv')
-consistency = load('panel_c_reconciled_2026-11-28.csv')
+images = load('data/2_product_identity/retrieval_qc_2026-11-28_246_images.csv')
+source = load('results/from_step09/identity_context_images.csv')
+consistency = load('data/3_source_context/attribute_consistency/panel_c_reconciled_2026-11-28.csv')
 source_by_rank = {(r['query_id'], r['rank']): r for r in source}
 per_query = defaultdict(list)
 for r in images:
@@ -61,6 +61,7 @@ labels_b = {
 consistency_counts = Counter((r['new_group'],r['outcome']) for r in consistency)
 order_c = ['Same, M=0','Variant','Same, M=1','Cannot determine']
 actual = {g:tuple(consistency_counts[(g,out)] for out in ('Contradiction','All three agree','Incomplete evidence')) for g in order_c}
+assert actual == {'Same, M=0': (0, 28, 20), 'Variant': (30, 3, 2), 'Same, M=1': (1, 5, 3), 'Cannot determine': (0, 4, 4)}, actual
 
 FONT_SIZE = 15
 BAR_HEIGHT = 34
@@ -125,6 +126,13 @@ for i, g in enumerate(order_b):
 # Panel c
 
 txt(20, 500, '(c) Source-page attribute consistency', heading=True)
+legend_x = 560
+for name, col in (('Contradiction', BROWN), ('All three agree', TEAL), ('Incomplete evidence', INCOMPLETE)):
+    ax.add_patch(Rectangle((legend_x, 490), 20, 20, facecolor=col, edgecolor='none', zorder=3))
+    t = txt(legend_x + 28, 500, name)
+    fig.canvas.draw()
+    bb = t.get_window_extent(renderer=fig.canvas.get_renderer())
+    legend_x = bb.x1 / fig.canvas.get_width_height()[0] * W + 36
 labels_c = {
     'Same, M=0':'Same medicine; no packaging difference observed',
     'Variant':'Variant',
@@ -146,8 +154,8 @@ for i,g in enumerate(order_c):
             txt(left+seg/2, bar_y+BAR_HEIGHT/2, label, color=fg, ha='center')
         left += seg
 
-for ext in ('png','pdf','svg'):
-    fig.savefig(OUT/f'fig_product_identity_balanced_20261128.{ext}', dpi=600, facecolor='white', bbox_inches='tight', pad_inches=0.0)
+for ext in ('pdf',):
+    fig.savefig(OUT/f'fig8_product_identity_source_context.{ext}', dpi=600, facecolor='white', bbox_inches='tight', pad_inches=0.0)
 
 fig.canvas.draw(); renderer = fig.canvas.get_renderer(); bad=[]
 for t in ax.texts:

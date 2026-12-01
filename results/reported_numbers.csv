@@ -23,6 +23,7 @@ section,quantity,recomputed,paper,status,source,note
 4.1,below threshold: different,73,73,match,data/2_product_identity/labels_final_checked_qc_2026-11-28.csv,
 4.1,below threshold: variant,24,24,match,data/2_product_identity/labels_final_checked_qc_2026-11-28.csv,
 4.1,below threshold: same,2,2,match,data/2_product_identity/labels_final_checked_qc_2026-11-28.csv,
+4.1,below threshold: unclear,3,3,match,data/2_product_identity/labels_final_checked_qc_2026-11-28.csv,
 3.3,"distinct top-three images, both configurations",383,383,match,data/2_product_identity/labeling_items.csv,
 3.3,top-three images shared by both configurations,112,112,match,data/2_product_identity/labeling_items.csv,
 3.3,distinct below-threshold images,187,187,match,data/2_product_identity/labeling_items.csv,

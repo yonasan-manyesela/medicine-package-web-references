@@ -12,8 +12,9 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-BASE = Path(__file__).resolve().parent
-df = pd.read_csv(BASE/'data'/'retrieval_qc_2026-11-28_246_images.csv')
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / 'results' / 'figures'
+df = pd.read_csv(ROOT/'data'/'2_product_identity'/'retrieval_qc_2026-11-28_246_images.csv', comment='#')
 assert len(df) == 246
 ranks = [1,2,3]
 n = df.groupby('rank').size().reindex(ranks).to_numpy()
@@ -67,8 +68,8 @@ ax.tick_params(axis='both',which='both',length=0,pad=9)
 ax.legend(loc='lower center',bbox_to_anchor=(.5,1.005),ncol=3,fontsize=11.5,
           frameon=False,columnspacing=1.8,handlelength=2.2,handletextpad=.6)
 fig.subplots_adjust(left=.105,right=.975,bottom=.17,top=.85)
-for ext in ('png','pdf','svg'):
-    f=BASE/f'figure7_product_identity_rank_20261128.{ext}'
+for ext in ('pdf',):
+    f=OUT/f'fig7_product_identity_rank.{ext}'
     fig.savefig(f,dpi=250,facecolor='white')
     print('Saved',f,f.stat().st_size)
 plt.close(fig)
